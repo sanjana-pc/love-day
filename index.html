@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Avinash's Valentine Game</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      width: 400px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      position: absolute;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      left: 50px;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      background-color: #ccc;
+      color: #555;
+      left: 200px;
+      top: 0;
+    }
+
+    .success {
+      display: none;
+      font-size: 22px;
+      color: #ff1e56;
+      margin-top: 20px;
+    }
+
+    .health-container {
+      width: 100%;
+      background-color: #ddd;
+      border-radius: 20px;
+      margin-top: 20px;
+    }
+
+    .health-bar {
+      width: 100%;
+      height: 20px;
+      background-color: #ff4d6d;
+      border-radius: 20px;
+      transition: width 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Avinash 💖</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <div class="buttons">
+      <button id="yes">YES 💘</button>
+      <button id="no">NO 🙃</button>
+    </div>
+
+    <div class="health-container">
+      <div class="health-bar" id="healthBar"></div>
+    </div>
+
+    <div class="success" id="success">
+      YAY!!! 🎉💞  
+      You just made my Valentine’s Day perfect 💖
+    </div>
+  </div>
+
+  <!-- Sound effects -->
+  <audio id="hitSound" src="https://freesound.org/data/previews/256/256113_3263906-lq.mp3"></audio>
+  <audio id="winSound" src="https://freesound.org/data/previews/109/109662_945474-lq.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const success = document.getElementById("success");
+    const healthBar = document.getElementById("healthBar");
+
+    const hitSound = document.getElementById("hitSound");
+    const winSound = document.getElementById("winSound");
+
+    let health = 100; // Health starts at 100%
+
+    // Function to move the NO button randomly
+    function moveNoButton() {
+      const x = Math.random() * 250;
+      const y = Math.random() * 50; // keep inside card
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // When hovering over NO, it moves
+    noBtn.addEventListener("mouseover", () => {
+      moveNoButton();
+      health -= 10;
+      if (health < 0) health = 0;
+      healthBar.style.width = health + "%";
+      hitSound.play();
+      if (health === 0) {
+        alert("💔 Your resistance is gone! Try clicking YES ❤️");
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      success.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      healthBar.style.display = "none";
+      winSound.play();
+    });
+  </script>
+
+</body>
+</html>
